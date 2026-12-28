@@ -19,4 +19,4 @@ Am schwierigsten war die Bewertung: Was zählt als gut, was als schlecht? Die KI
 
 ## Starten
 
-`artifical_intelligence.Main` in Eclipse starten. Die Grafiken lädt das Spiel aus dem Ordner `res` im Projektordner (`Bike.png`, `Car1.png` bis `Car6.png`, `Tree1.png` bis `Tree6.png`). Sie sind nicht im Repository enthalten. Ohne sie zeichnet das Spiel einfache Ersatzformen, die KI lernt genauso.
+`artifical_intelligence.Main` in Eclipse starten. Die Grafiken lädt das Spiel aus dem Ordner `res` im Projektordner (`Bike.png`, `Car1.png` bis `Car6.png`, `Tree1.png` bis `Tree6.png`). Fehlen sie, zeichnet das Spiel einfache Ersatzformen, die KI lernt genauso.
