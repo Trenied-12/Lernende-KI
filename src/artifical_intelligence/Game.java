@@ -5,6 +5,9 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.ConcurrentModificationException;
@@ -30,7 +33,8 @@ public class Game {
     static Image playerImg;
     static Image[] carImg = new Image[6];
     static Image[] treeImg = new Image[6];
-    String dir = "C:\\Users\\jonas\\Documents\\Cars\\";
+    // Ordner mit den Grafiken, relativ zum Projektordner
+    static final String dir = "res";
 
     // Spieler
     static int playerPos = 1;
@@ -80,12 +84,48 @@ public class Game {
 
     private void loadRes() {
 
-        playerImg = new ImageIcon(dir + "Bike.png").getImage();
+        Color[] carColors = {
+                new Color(30, 60, 200), new Color(30, 30, 30), new Color(235, 235, 235),
+                new Color(120, 200, 80), new Color(140, 140, 150), new Color(200, 30, 30)
+        };
+
+        playerImg = loadImage("Bike.png", 49, 98, new Color(240, 130, 40), false);
 
         for (int i = 0; i < carImg.length; i++) {
-            carImg[i] = new ImageIcon(dir + "Car" + (i + 1) + ".png").getImage();
-            treeImg[i] = new ImageIcon(dir + "Tree" + (i + 1) + ".png").getImage();
+            carImg[i] = loadImage("Car" + (i + 1) + ".png", 80, 130, carColors[i], false);
+            treeImg[i] = loadImage("Tree" + (i + 1) + ".png", 90, 120, new Color(40, 110 + i * 15, 40), true);
         }
+    }
+
+    // Lädt eine Grafik aus dem Ordner res. Fehlt sie, wird eine einfache Ersatzgrafik gezeichnet,
+    // damit das Spiel auch ohne die Bilddateien läuft.
+    private static Image loadImage(String name, int width, int height, Color color, boolean isTree) {
+
+        File file = new File(dir, name);
+        if (file.isFile()) {
+            return new ImageIcon(file.getPath()).getImage();
+        }
+
+        BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = img.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+        if (isTree) {
+            g.setColor(new Color(90, 60, 30));
+            g.fillRect(width / 2 - 6, height * 2 / 3, 12, height / 3);
+            g.setColor(color);
+            g.fillOval(0, 0, width, height * 3 / 4);
+        } else {
+            int w = width * 3 / 4;
+            int x = (width - w) / 2;
+            g.setColor(color);
+            g.fillRoundRect(x, 0, w, height, w / 2, w / 2);
+            g.setColor(new Color(40, 40, 50));
+            g.fillRoundRect(x + w / 6, height / 4, w * 2 / 3, height / 5, 8, 8);
+        }
+
+        g.dispose();
+        return img;
     }
 
     private void addPanels() {
